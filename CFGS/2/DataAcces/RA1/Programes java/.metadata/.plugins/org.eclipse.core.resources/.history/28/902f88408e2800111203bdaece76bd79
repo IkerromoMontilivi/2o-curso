@@ -1,0 +1,125 @@
+package frontend;
+
+import java.util.List;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.*;
+import model.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        DAOHBFactory factory = new DAOHBFactory("ORMMiniatures");
+
+        try {
+
+            DAOProductLine daoPL = (DAOProductLine) factory.createDAOInstance(InstanceType.PRODUCTLINE);
+            DAOProduct daoProduct = (DAOProduct) factory.createDAOInstance(InstanceType.PRODUCT);
+            DAOOrder daoOrder = (DAOOrder) factory.createDAOInstance(InstanceType.ORDER);
+            DAOOrderDetail daoOrderDetail = (DAOOrderDetail) factory.createDAOInstance(InstanceType.ORDERDETAIL);
+
+            // =========================
+            // PRODUCT LINE (CRUD)
+            // =========================
+            System.out.println("=== PRODUCT LINE ===");
+
+            ProductLine pl = new ProductLine("TEST", "Linea test");
+
+            daoPL.CreateProductLine(pl);
+            System.out.println("✔ CREATE");
+
+            System.out.println("GET: " + daoPL.GetProductLine("TEST"));
+
+            List<ProductLine> listaPL = daoPL.GetProductLines();
+            listaPL.forEach(System.out::println);
+
+            pl.setDescripcio("MODIFICADO");
+            daoPL.UpdateProductLine(pl);
+            System.out.println("✔ UPDATE");
+
+            System.out.println("DELETE: " + daoPL.DeleteProductLine(pl));
+
+
+            // =========================
+            // PRODUCT
+            // =========================
+            System.out.println("\n=== PRODUCT ===");
+
+            Product prod = daoProduct.GetProduct("S10_1678");
+            System.out.println("GET: " + prod);
+
+            daoProduct.UpdateStock("S10_1678", 10);
+            daoProduct.UpdateStock("S10_1678", -5);
+            System.out.println("✔ UPDATE STOCK");
+
+
+            // =========================
+            // ORDER DETAIL
+            // =========================
+            System.out.println("\n=== ORDER DETAIL ===");
+
+            // GET
+            OrderDetail od = daoOrderDetail.GetOrderDetail(10100, "S10_1678");
+            System.out.println("GET: " + od);
+
+            // LIST
+            List<OrderDetail> detalles = daoOrderDetail.GetDetailsFromOrder(10100);
+            if (detalles != null) {
+                detalles.forEach(System.out::println);
+            }
+
+            // INSERT
+            OrderDetailId id = new OrderDetailId(10100, "S10_1678");
+            OrderDetail nuevo = new OrderDetail(id, 5, 10.0, 1);
+
+            boolean insert = daoOrderDetail.InsertOrderDetail(nuevo);
+            System.out.println("INSERT: " + insert);
+
+            // UPDATE PRICE
+            boolean updatePrice = daoOrderDetail.UpdatePriceFromOrderDetail(10100, "S10_1678", 12.0);
+            System.out.println("UPDATE PRICE: " + updatePrice);
+
+            // DELETE
+            boolean delete = daoOrderDetail.DeleteOrderDetail(10100, "S10_1678");
+            System.out.println("DELETE: " + delete);
+
+
+            // =========================
+            // ORDER
+            // =========================
+            System.out.println("\n=== ORDER ===");
+
+            Order order = daoOrder.GetOrder(10100);
+            System.out.println("GET: " + order);
+
+            System.out.println("IS DELIVERABLE: " + daoOrder.IsDeliverable(10100));
+
+            try {
+                boolean changed = daoOrder.ChangeStatus(10100, "Shipped");
+                System.out.println("CHANGE STATUS: " + changed);
+            } catch (Exception e) {
+                System.out.println("ChangeStatus no implementado");
+            }
+
+
+            // =========================
+            // JPQL EXTRA (del PDF)
+            // =========================
+            System.out.println("\n=== JPQL EXTRA ===");
+
+            try {
+                int rows = daoOrderDetail.actualizarSalario("IT_PROG", 3500.0);
+                System.out.println("Filas actualizadas: " + rows);
+            } catch (Exception e) {
+                System.out.println("actualizarSalario no funcional (no existe Employee)");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            factory.close();
+        }
+    }
+}

@@ -1,0 +1,21 @@
+25,tm76557,No Longer Kids,MOVIE,1979,,235,"['comedy', 'drama']",['EG'],,tt8312792,9.0,943.0
+13,tm69997,Richard Pryor: Live in Concert,MOVIE,1979,R,78,"['comedy', 'documentation']",['US'],,tt0079807,8.1,5141.0
+29,ts45948,Monty Python's Fliegender Zirkus,SHOW,1972,TV-MA,43,['comedy'],[],1.0,tt0202477,8.1,2144.0
+12,tm69778,Lupin the Third: The Castle of Cagliostro,MOVIE,1979,PG,100,"['comedy', 'animation', 'action', 'fantasy', 'family']",['JP'],,tt0079833,7.6,30277.0
+20,tm27298,Saladin the Victorious,MOVIE,1963,,186,"['drama', 'war', 'action', 'history', 'romance']",['EG'],,tt0057357,7.6,2470.0
+11,tm44204,The Guns of Navarone,MOVIE,1961,,158,"['war', 'action', 'drama']","['US', 'GB']",,tt0054953,7.5,50150.0
+15,tm16479,White Christmas,MOVIE,1954,,115,"['romance', 'comedy', 'music']",['US'],,tt0047673,7.5,42373.0
+16,tm135083,Cairo Station,MOVIE,1958,,77,"['drama', 'crime', 'comedy']",['EG'],,tt0051390,7.5,4385.0
+18,tm89386,Hitler: A Career,MOVIE,1977,PG,150,"['documentation', 'history', 'european']",['DE'],,tt0191182,7.5,2416.0
+28,tm19608,The Blazing Sun,MOVIE,1954,,100,"['romance', 'crime', 'drama']",['EG'],,tt0044429,7.4,1219.0
+10,tm67378,The Professionals,MOVIE,1966,PG-13,117,"['western', 'action', 'european']",['US'],,tt0060862,7.3,16168.0
+17,tm14491,The Queen,MOVIE,1968,,68,['documentation'],['US'],,tt0183686,7.2,1117.0
+23,tm14350,Alexandria… Why?,MOVIE,1979,,133,['drama'],['EG'],,tt0077751,7.2,1689.0
+30,tm90896,The Return of the Prodigal Son,MOVIE,1976,,124,"['drama', 'crime']","['DZ', 'EG']",,tt0074168,7.2,768.0
+14,tm96649,The Long Riders,MOVIE,1980,R,99,"['western', 'crime']",['US'],,tt0081071,6.9,11329.0
+24,tm102287,Raya and Sakina,MOVIE,1953,,105,"['drama', 'thriller', 'crime', 'history']",['EG'],,tt0316472,6.8,231.0
+22,tm204541,Dark Waters,MOVIE,1956,,120,"['drama', 'action', 'romance', 'thriller']",['EG'],,tt0049761,67,590.0
+26,tm71909,Amrapali,MOVIE,1966,,120,['fantasy'],['IN'],,tt0060104,6.7,225.0
+21,tm356209,Singapore,MOVIE,1960,,158,"['drama', 'thriller', 'crime']",['IN'],,tt0268639,6.4,82.0
+19,tm156453,FTA,MOVIE,1972,R,97,"['comedy', 'documentation', 'music']",['US'],,tt0068562,6.2,411.0
+27,tm94651,Dostana,MOVIE,1980,,161,"['drama', 'comedy', 'romance', 'action', 'crime']",['IN'],,tt0080653,2.1,25.0

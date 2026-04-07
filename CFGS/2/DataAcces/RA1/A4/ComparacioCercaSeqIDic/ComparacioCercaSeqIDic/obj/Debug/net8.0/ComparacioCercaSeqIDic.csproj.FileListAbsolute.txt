@@ -1,0 +1,14 @@
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\bin\Debug\net8.0\ComparacioCercaSeqIDic.exe
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\bin\Debug\net8.0\ComparacioCercaSeqIDic.deps.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\bin\Debug\net8.0\ComparacioCercaSeqIDic.runtimeconfig.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\bin\Debug\net8.0\ComparacioCercaSeqIDic.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\bin\Debug\net8.0\ComparacioCercaSeqIDic.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ComparacioCercaSeqIDic.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ComparacioCercaSeqIDic.AssemblyInfoInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ComparacioCercaSeqIDic.AssemblyInfo.cs
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ComparacioCercaSeqIDic.csproj.CoreCompileInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ComparacioCercaSeqIDic.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\refint\ComparacioCercaSeqIDic.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ComparacioCercaSeqIDic.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ComparacioCercaSeqIDic.genruntimeconfig.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioCercaSeqIDic\ComparacioCercaSeqIDic\obj\Debug\net8.0\ref\ComparacioCercaSeqIDic.dll

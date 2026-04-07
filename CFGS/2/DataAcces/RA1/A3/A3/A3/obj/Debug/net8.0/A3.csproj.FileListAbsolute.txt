@@ -1,0 +1,14 @@
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\bin\Debug\net8.0\A3.exe
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\bin\Debug\net8.0\A3.deps.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\bin\Debug\net8.0\A3.runtimeconfig.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\bin\Debug\net8.0\A3.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\bin\Debug\net8.0\A3.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\A3.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\A3.AssemblyInfoInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\A3.AssemblyInfo.cs
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\A3.csproj.CoreCompileInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\A3.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\refint\A3.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\A3.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\A3.genruntimeconfig.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A3\A3\A3\obj\Debug\net8.0\ref\A3.dll

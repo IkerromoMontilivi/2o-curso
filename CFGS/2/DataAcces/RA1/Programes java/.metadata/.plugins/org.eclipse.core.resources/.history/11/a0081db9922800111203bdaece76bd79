@@ -1,0 +1,82 @@
+package frontend;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOCustomer;
+import model.Customer;
+import model.CustomerAddress;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        DAOHBFactory factory = new DAOHBFactory("ORMMiniatures");
+
+        try {
+            DAOCustomer daoCustomer = (DAOCustomer) factory.createDAOInstance(InstanceType.CUSTOMER);
+
+            System.out.println("=================================");
+            System.out.println("A) GET CUSTOMER EXISTENTE");
+            System.out.println("=================================");
+            System.out.println(daoCustomer.GetCustomer(103));
+
+            System.out.println("\n=================================");
+            System.out.println("B) INSERTAR 2 CUSTOMERS");
+            System.out.println("=================================");
+
+            Customer c1 = new Customer(10001, "Customer Prova 1", "Garcia", "Iker", "600111222", 1370, 1200.0);
+            CustomerAddress a1 = new CustomerAddress("Carrer Major 1", "Pis 2", "Barcelona", "Catalunya", "Spain", "08001");
+
+            Customer c2 = new Customer(10002, "Customer Prova 2", "Lopez", "Ana", "600333444", 1370, 1500.0);
+            CustomerAddress a2 = new CustomerAddress("Avinguda Mar 22", null, "Valencia", "Valencia", "Spain", "46001");
+
+            System.out.println("Insert c1: " + daoCustomer.InsertCustomer(c1, a1));
+            System.out.println("Insert c2: " + daoCustomer.InsertCustomer(c2, a2));
+
+            System.out.println(daoCustomer.GetCustomer(10001));
+            System.out.println(daoCustomer.GetCustomer(10002));
+
+            System.out.println("\n=================================");
+            System.out.println("C) UPDATE CONTACT DEL PRIMERO");
+            System.out.println("=================================");
+            System.out.println("Antes: " + daoCustomer.GetCustomer(10001));
+            System.out.println("Update contact: " + daoCustomer.UpdateCustomerContact(10001, "Martinez", "Pau"));
+            System.out.println("Despues: " + daoCustomer.GetCustomer(10001));
+
+            System.out.println("\n=================================");
+            System.out.println("D) UPDATE ADDRESS DEL SEGUNDO");
+            System.out.println("=================================");
+            System.out.println("Antes: " + daoCustomer.GetCustomer(10002));
+
+            CustomerAddress novaAdr = new CustomerAddress("Gran Via 100", "Esc A", "Madrid", "Madrid", "Spain", "28001");
+            System.out.println("Update address: " + daoCustomer.UpdateCustomerAddress(10002, novaAdr));
+
+            System.out.println("Despues: " + daoCustomer.GetCustomer(10002));
+
+            System.out.println("\n=================================");
+            System.out.println("E) DELETE ADDRESS DEL PRIMERO");
+            System.out.println("=================================");
+            System.out.println("Delete address: " + daoCustomer.DeleteCustomerAddress(10001));
+            System.out.println("Despues: " + daoCustomer.GetCustomer(10001));
+
+            System.out.println("\n=================================");
+            System.out.println("F) DELETE CUSTOMER DEL SEGUNDO");
+            System.out.println("=================================");
+            System.out.println("Delete customer: " + daoCustomer.DeleteCustomer(10002));
+            System.out.println("Buscar 10002: " + daoCustomer.GetCustomer(10002));
+
+            System.out.println("\n=================================");
+            System.out.println("G) REINSERTAR ADDRESS AL PRIMERO");
+            System.out.println("=================================");
+
+            CustomerAddress adrNova1 = new CustomerAddress("Diagonal 200", null, "Barcelona", "Catalunya", "Spain", "08018");
+            System.out.println("Update address: " + daoCustomer.UpdateCustomerAddress(10001, adrNova1));
+            System.out.println("Resultado final: " + daoCustomer.GetCustomer(10001));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            factory.close();
+        }
+    }
+}

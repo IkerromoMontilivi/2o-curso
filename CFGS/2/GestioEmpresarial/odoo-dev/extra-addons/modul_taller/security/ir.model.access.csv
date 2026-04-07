@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_taller_cotxe,taller.cotxe,model_taller_cotxe,,1,1,1,1
+access_taller_avaria,taller.avaria,model_taller_avaria,,1,1,1,1

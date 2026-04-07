@@ -1,0 +1,103 @@
+package model;
+
+import java.util.Objects;
+
+import javax.persistence.*;
+
+@Entity
+@Table(name = "PRODUCTS")
+@NamedQueries({
+    @NamedQuery(
+        name = "Product.getProduct",
+        query = "SELECT p FROM Product p WHERE p.productCode = :code"
+    ),
+    @NamedQuery(
+        name = "Product.updateStock",
+        query = "UPDATE Product p SET p.quantityInStock = p.quantityInStock + :inc WHERE p.productCode = :code"
+    ),
+    @NamedQuery(
+        name = "Product.getProductsFromProductLineJoinFetch",
+        query = "SELECT p FROM Product p JOIN FETCH p.productLine pl WHERE pl.idProductLine = :code"
+    ),
+    @NamedQuery(
+        name = "Product.getProductLineFromProductCode",
+        query = "SELECT p.productLine FROM Product p WHERE p.productCode = :code"
+    )
+})
+public class Product {
+
+    @Id
+    @Column(name = "productCode")
+    private String productCode;
+
+    @Column(name = "productName")
+    private String productName;
+
+    @Column(name = "quantityInStock")
+    private int quantityInStock;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "productLine")
+    private ProductLine productLine;
+
+    public Product() {
+    }
+
+    public Product(String productCode, String productName, int quantityInStock) {
+        this.productCode = productCode;
+        this.productName = productName;
+        this.quantityInStock = quantityInStock;
+    }
+
+    public String getProductCode() {
+        return productCode;
+    }
+
+    public void setProductCode(String productCode) {
+        this.productCode = productCode;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public int getQuantityInStock() {
+        return quantityInStock;
+    }
+
+    public void setQuantityInStock(int quantityInStock) {
+        this.quantityInStock = quantityInStock;
+    }
+
+    public ProductLine getProductLine() {
+        return productLine;
+    }
+
+    public void setProductLine(ProductLine productLine) {
+        this.productLine = productLine;
+    }
+
+    @Override
+    public String toString() {
+        String line = (productLine != null) ? productLine.getIdProductLine() : "null";
+        return "Product [productCode=" + productCode + ", productName=" + productName
+                + ", quantityInStock=" + quantityInStock + ", productLine=" + line + "]";
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(productCode);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Product other = (Product) obj;
+        return Objects.equals(productCode, other.productCode);
+    }
+}

@@ -1,0 +1,382 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\dao\\idaoimp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\dao\\idaoimp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menumerge.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menumerge.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menupremerge.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menupremerge.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\model\\rawtitle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\model\\rawtitle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\dao\\idao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\dao\\idao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\selectbyindex.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\selectbyindex.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menupremerge.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menupremerge.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menumerge.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menumerge.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\selectbyindex.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\selectbyindex.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menullista.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menullista.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menullista.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menullista.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menuid.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menuid.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menugenere.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menugenere.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\dao\\daofactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\dao\\daofactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menugenere.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menugenere.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|c:\\users\\iker\\desktop\\cfgs\\2\\dataacces\\ra1\\a1ia2\\netflixapp\\netflixapp\\vistes\\menuid.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BC94E329-3EED-4D31-8345-AACE9C6C73F6}|NetflixApp\\NetflixApp.csproj|solutionrelative:netflixapp\\vistes\\menuid.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 1225,
+          "SelectedChildIndex": 20,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MenuMerge.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuMerge.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuMerge.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuMerge.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuMerge.xaml.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAYwDwAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-07T21:14:27.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MenuMerge.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuMerge.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuMerge.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuMerge.xaml",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuMerge.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-07T21:13:40.653Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MenuPreMerge.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuPreMerge.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuPreMerge.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuPreMerge.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuPreMerge.xaml.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAwwC0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-07T20:26:37.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MenuPreMerge.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuPreMerge.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuPreMerge.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuPreMerge.xaml",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuPreMerge.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-07T20:25:43.909Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "MenuLlista.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuLlista.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuLlista.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuLlista.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuLlista.xaml.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAwwC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T18:09:19.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MenuLlista.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuLlista.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuLlista.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuLlista.xaml",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuLlista.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-25T18:09:15.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "MenuId.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuId.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuId.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuId.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuId.xaml.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACkAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T17:52:56.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "MenuId.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuId.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuId.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuId.xaml",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuId.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-25T17:52:48.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SelectByIndex.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\SelectByIndex.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\SelectByIndex.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\SelectByIndex.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\Vistes\\SelectByIndex.xaml.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAwwC4AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T16:57:15.72Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SelectByIndex.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\SelectByIndex.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\SelectByIndex.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\SelectByIndex.xaml",
+              "RelativeToolTip": "NetflixApp\\Vistes\\SelectByIndex.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-25T16:53:51.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\App.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\App.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\App.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T16:32:07.794Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "MenuGenere.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuGenere.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuGenere.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuGenere.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuGenere.xaml.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAA1wCAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T18:13:40.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\App.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\App.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\App.xaml",
+              "RelativeToolTip": "NetflixApp\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-22T18:05:06.343Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\AssemblyInfo.cs",
+              "RelativeToolTip": "NetflixApp\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-22T18:02:05.15Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MenuGenere.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuGenere.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\Vistes\\MenuGenere.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Vistes\\MenuGenere.xaml",
+              "RelativeToolTip": "NetflixApp\\Vistes\\MenuGenere.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-22T18:01:44.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IDAOImp.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\DAO\\IDAOImp.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\DAO\\IDAOImp.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\DAO\\IDAOImp.cs",
+              "RelativeToolTip": "NetflixApp\\DAO\\IDAOImp.cs",
+              "ViewState": "AgIAAKEAAAAAAAAAAAAuwNUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T17:36:56.064Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RawTitle.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Model\\RawTitle.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\Model\\RawTitle.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\Model\\RawTitle.cs",
+              "RelativeToolTip": "NetflixApp\\Model\\RawTitle.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAAACEAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T17:34:10.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IDAO.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\DAO\\IDAO.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\DAO\\IDAO.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\DAO\\IDAO.cs",
+              "RelativeToolTip": "NetflixApp\\DAO\\IDAO.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABAAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T17:32:10.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "DAOFactory.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\DAO\\DAOFactory.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\DAO\\DAOFactory.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\DAO\\DAOFactory.cs",
+              "RelativeToolTip": "NetflixApp\\DAO\\DAOFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T17:31:53.978Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "NetflixApp\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\MainWindow.xaml",
+              "RelativeToolTip": "NetflixApp\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-18T17:24:42.871Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "NetflixApp\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Iker\\Desktop\\CFGS\\2\\DataAcces\\RA1\\A1iA2\\NetflixApp\\NetflixApp\\MainWindow.xaml.cs",
+              "RelativeToolTip": "NetflixApp\\MainWindow.xaml.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAADwv0YAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T17:24:40.709Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 833,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

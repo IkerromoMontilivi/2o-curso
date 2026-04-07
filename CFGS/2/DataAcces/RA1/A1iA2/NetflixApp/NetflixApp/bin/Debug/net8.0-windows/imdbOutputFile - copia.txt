@@ -1,0 +1,5 @@
+5;ts22164;Monty Python's Flying Circus;SHOW;1969;40;88;728950
+1;tm84618;Taxi Driver;MOVIE;1976;0;83;7952220
+2;tm127384;Monty Python and the Holy Grail;MOVIE;1975;0;82;5308770
+4;tm190788;The Exorcist;MOVIE;1973;0;81;3919420
+3;tm70993;Life of Brian;MOVIE;1979;0;80;3924190

@@ -1,0 +1,72 @@
+package implementations;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+
+import interfaces.DAOOrder;
+import interfaces.DAOOrderDetail;
+import interfaces.DAOProduct;
+import model.Order;
+import model.OrderDetail;
+
+public class DAOOrderImpl implements DAOOrder {
+	EntityManager em;
+	EntityTransaction tx;
+	
+	public DAOOrderImpl(EntityManager manager, EntityTransaction tx) {
+		this.em = manager;
+		this.tx = tx;
+	}
+    @Override
+    public Order GetOrder(int orderNumber) {
+        try {
+            return em.createNamedQuery("Order.getOrder", Order.class)
+                    .setParameter("id", orderNumber)
+                    .getSingleResult();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    @Override
+    public boolean IsDeliverable(int orderNumber) {
+        Order o = GetOrder(orderNumber);
+        return o != null && o.getStatus().equals("In Process");
+    }
+
+    @Override
+    public boolean ChangeStatus(int orderNumber, String newStatus) throws SQLException {
+
+        if (!IsDeliverable(orderNumber) || !newStatus.equals("Shipped")) return false;
+
+        List<OrderDetail> details;
+        try {
+        	DAOOrderDetailImpl daoDetail = new DAOOrderDetailImpl(em, tx);
+            details = daoDetail.GetDetailsFromOrder(orderNumber);
+            DAOProductImpl daoProduct = new DAOProductImpl(em, tx);
+        } catch (Exception e) {
+            return false;
+        }
+
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        for (OrderDetail od : details) {
+            daoProduct.UpdateStock(
+                od.getId().getProductId(),
+                -od.getQuantity()
+            );
+        }
+
+        em.createQuery("UPDATE Order o SET o.status = :status WHERE o.orderNumber = :id")
+                .setParameter("status", "Shipped")
+                .setParameter("id", orderNumber)
+                .executeUpdate();
+
+        tx.commit();
+        return true;
+    }
+}

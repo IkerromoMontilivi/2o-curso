@@ -1,0 +1,14 @@
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\bin\Debug\net8.0\ComparacioOrdenacions.exe
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\bin\Debug\net8.0\ComparacioOrdenacions.deps.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\bin\Debug\net8.0\ComparacioOrdenacions.runtimeconfig.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\bin\Debug\net8.0\ComparacioOrdenacions.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\bin\Debug\net8.0\ComparacioOrdenacions.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ComparacioOrdenacions.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ComparacioOrdenacions.AssemblyInfoInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ComparacioOrdenacions.AssemblyInfo.cs
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ComparacioOrdenacions.csproj.CoreCompileInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ComparacioOrdenacions.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\refint\ComparacioOrdenacions.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ComparacioOrdenacions.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ComparacioOrdenacions.genruntimeconfig.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\A4\ComparacioOrdenacions\ComparacioOrdenacions\obj\Debug\net8.0\ref\ComparacioOrdenacions.dll

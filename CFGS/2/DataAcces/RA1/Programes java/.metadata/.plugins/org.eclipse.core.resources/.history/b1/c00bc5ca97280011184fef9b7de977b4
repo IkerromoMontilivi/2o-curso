@@ -1,0 +1,118 @@
+package frontend;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOProduct;
+import interfaces.DAOProductLine;
+import model.Product;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) {
+        DAOHBFactory factoria = new DAOHBFactory("ORMMiniatures");
+
+        try {
+            CreaProducte(factoria);
+            CreaLiniaProductes(factoria, "PATINETS");
+            EliminaProducte(factoria, "PATINETS10");
+            EliminaProducte2(factoria, "PATINETS19");
+
+            LlistaProductesPerLiniaLazy(factoria, "Ships");
+            System.out.println("---------------------------");
+            LlistaProductesPerLiniaJoinFetch(factoria, "PATINETS");
+
+            DAOProduct daoP = (DAOProduct) factoria.createDAOInstance(InstanceType.PRODUCT);
+            System.out.println(daoP.GetProduct("PATINETS18"));
+            System.out.println(daoP.GetProductLineFromProductCode("PATINETS4"));
+            System.out.println(daoP.GetProductCountOfProductLine("Ships"));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                factoria.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public static void CreaProducte(DAOHBFactory factoria) throws Exception {
+        DAOProduct daoP = (DAOProduct) factoria.createDAOInstance(InstanceType.PRODUCT);
+        DAOProductLine daoPL = (DAOProductLine) factoria.createDAOInstance(InstanceType.PRODUCTLINE);
+
+        ProductLine ships = daoPL.FindById("Ships");
+        Product p = new Product("SHIPTEST01", "Vaixell inventat", 12);
+
+        System.out.println("Afegint producte a Ships: " + daoP.AddProduct(p, ships));
+    }
+
+    public static void CreaLiniaProductes(DAOHBFactory factoria, String codiLiniaProducte) {
+        DAOProductLine daoPL = (DAOProductLine) factoria.createDAOInstance(InstanceType.PRODUCTLINE);
+
+        ProductLine pl = new ProductLine(codiLiniaProducte, codiLiniaProducte + " VINTAGE");
+        List<Product> productes = new ArrayList<Product>();
+
+        productes.add(new Product(codiLiniaProducte + "1", "Producte " + codiLiniaProducte + " 1", 10));
+        productes.add(new Product(codiLiniaProducte + "4", "Producte " + codiLiniaProducte + " 4", 20));
+        productes.add(new Product(codiLiniaProducte + "10", "Producte " + codiLiniaProducte + " 10", 30));
+        productes.add(new Product(codiLiniaProducte + "18", "Producte " + codiLiniaProducte + " 18", 40));
+        productes.add(new Product(codiLiniaProducte + "19", "Producte " + codiLiniaProducte + " 19", 50));
+
+        System.out.println("Creant productLine amb productes: " + daoPL.CreateProductLineWithProducts(pl, productes));
+    }
+
+    public static void LlistaProductesPerLiniaLazy(DAOHBFactory factoria, String codiLinia) throws Exception {
+        DAOProduct daoP = (DAOProduct) factoria.createDAOInstance(InstanceType.PRODUCT);
+
+        List<Product> productes = daoP.GetProductsFromProductLineLazy(codiLinia);
+
+        System.out.println("Llista lazy de " + codiLinia + ":");
+        if (productes == null) {
+            System.out.println("La productLine no existeix");
+        } else if (productes.isEmpty()) {
+            System.out.println("La productLine existeix pero no te productes");
+        } else {
+            for (Product p : productes) {
+                System.out.println(p);
+            }
+        }
+    }
+
+    public static void LlistaProductesPerLiniaJoinFetch(DAOHBFactory factoria, String codiLinia) throws Exception {
+        DAOProduct daoP = (DAOProduct) factoria.createDAOInstance(InstanceType.PRODUCT);
+
+        List<Product> productes = daoP.GetProductsFromProductLineJoinFetch(codiLinia);
+
+        System.out.println("Llista join fetch de " + codiLinia + ":");
+        if (productes == null) {
+            System.out.println("La productLine no existeix");
+        } else if (productes.isEmpty()) {
+            System.out.println("La productLine existeix pero no te productes");
+        } else {
+            for (Product p : productes) {
+                System.out.println(p);
+            }
+        }
+    }
+
+    public static void EliminaProducte(DAOHBFactory factoria, String codi) throws Exception {
+        DAOProduct daoP = (DAOProduct) factoria.createDAOInstance(InstanceType.PRODUCT);
+        Product p = daoP.GetProduct(codi);
+
+        if (p != null && p.getProductLine() != null) {
+            System.out.println("Eliminant producte via ProductLine: " + daoP.DeleteProduct(p.getProductLine(), p));
+        } else {
+            System.out.println("No s'ha trobat el producte " + codi);
+        }
+    }
+
+    public static void EliminaProducte2(DAOHBFactory factoria, String codi) throws Exception {
+        DAOProduct daoP = (DAOProduct) factoria.createDAOInstance(InstanceType.PRODUCT);
+        System.out.println("Eliminant producte via codi: " + daoP.DeleteProduct(codi));
+    }
+}

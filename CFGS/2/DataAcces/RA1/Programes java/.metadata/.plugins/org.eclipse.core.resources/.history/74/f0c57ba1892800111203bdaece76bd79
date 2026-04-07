@@ -1,0 +1,105 @@
+package implementations;
+
+import java.util.List;
+
+import javax.persistence.*;
+
+import interfaces.DAOOrderDetail;
+import model.Order;
+import model.OrderDetail;
+import model.OrderDetailId;
+
+public class DAOOrderDetailImpl implements DAOOrderDetail {
+	EntityManager em;
+	EntityTransaction tx;
+	
+	public DAOOrderDetailImpl(EntityManager manager, EntityTransaction tx) {
+		this.em = manager;
+		this.tx = tx;
+	}
+
+    
+    @Override
+    public int actualizarSalario(String jobId, double nuevoSalario) { 
+    	Query query = em.createQuery("UPDATE Employee e SET e.salary = :newSalary WHERE e.jobId = :jobId"); 
+    	query.setParameter("newSalary", nuevoSalario); 
+    	query.setParameter("jobId", jobId); 
+    	return query.executeUpdate(); 
+    }
+    
+    @Override
+    public OrderDetail GetOrderDetail(int orderNumber, String productCode) {
+        return em.find(OrderDetail.class, new OrderDetailId(orderNumber, productCode));
+    }
+
+    @Override
+    public List<OrderDetail> GetDetailsFromOrder(int orderNumber) {
+        return em.createQuery(
+                "SELECT od FROM OrderDetail od WHERE od.id.orderId = :id",
+                OrderDetail.class)
+                .setParameter("id", orderNumber)
+                .getResultList();
+    }
+
+    @Override
+    public boolean InsertOrderDetail(OrderDetail od) {
+
+
+        if (GetOrderDetail(od.getId().getOrderId(), od.getId().getProductId()) != null)
+            return false;
+
+        Order order = em.find(Order.class, od.getId().getOrderId());
+        if (order == null || order.getStatus() != "In Process")
+            return false;
+
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        em.persist(od);
+
+        tx.commit();
+
+        return true;
+    }
+
+    @Override
+    public boolean DeleteOrderDetail(int orderNumber, String productCode) {
+
+        OrderDetail od = GetOrderDetail(orderNumber, productCode);
+        if (od == null) return false;
+
+        Order order = em.find(Order.class, orderNumber);
+        if (order == null || order.getStatus() != "In Process")
+            return false;
+
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        em.remove(od);
+
+        tx.commit();
+
+        return true;
+    }
+
+    @Override
+    public boolean UpdatePriceFromOrderDetail(int orderNumber, String productCode, double newPrice) {
+
+        OrderDetail od = GetOrderDetail(orderNumber, productCode);
+        if (od == null) return false;
+
+        double oldPrice = od.getPrice();
+
+        if (newPrice > oldPrice * 1.2 || newPrice < oldPrice * 0.8)
+            return false;
+
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+
+        od.setPrice(newPrice);
+
+        tx.commit();
+
+        return true;
+    }
+}

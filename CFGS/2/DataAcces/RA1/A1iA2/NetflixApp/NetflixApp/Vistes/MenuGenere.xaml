@@ -1,0 +1,18 @@
+﻿<Window x:Class="NetflixApp.Vistes.MenuGenere"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NetflixApp.Vistes"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="Seleccionar per genere" Height="450" Width="800">
+    <Grid x:Name="SeleccionarPerGenere" Background="#FF272727">
+        <Label x:Name="LabelGenere" Content="Introdueix un genere valid&#xD;&#xA;" HorizontalAlignment="Left" VerticalAlignment="Top" Height="44" Width="301" Foreground="White" FontFamily="Bahnschrift SemiCondensed" FontSize="28" Margin="94,153,0,0"/>
+        <TextBox x:Name="TxtGenere" HorizontalAlignment="Left" Margin="400,153,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="288" Height="44" VerticalContentAlignment="Center" FontFamily="Cascadia Code" FontSize="18"/>
+        <Button x:Name="BtnAcceptar" Content="Acceptar" HorizontalAlignment="Left" Height="95" Margin="418,256,0,0" VerticalAlignment="Top" Width="252" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnAcceptar_Click"/>
+        <Button x:Name="BtnCancelar" Content="Cancelar" HorizontalAlignment="Left" Height="95" Margin="118,256,0,0" VerticalAlignment="Top" Width="252" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnCancelar_Click"/>
+        <CheckBox Content="CheckBox" HorizontalAlignment="Left" Margin="-189,128,0,0" VerticalAlignment="Top"/>
+
+    </Grid>
+</Window>

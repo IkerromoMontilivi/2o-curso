@@ -1,0 +1,143 @@
+package frontend;
+
+import java.util.List;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOOrder;
+import interfaces.DAOOrderDetail;
+import interfaces.DAOProduct;
+import interfaces.DAOProductLine;
+import model.Order;
+import model.OrderDetail;
+import model.OrderDetailId;
+import model.Product;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        DAOHBFactory factory = new DAOHBFactory("ORMMiniatures");
+
+        try {
+            DAOProductLine daoPL = (DAOProductLine) factory.createDAOInstance(InstanceType.PRODUCTLINE);
+            DAOProduct daoProduct = (DAOProduct) factory.createDAOInstance(InstanceType.PRODUCT);
+            DAOOrder daoOrder = (DAOOrder) factory.createDAOInstance(InstanceType.ORDER);
+            DAOOrderDetail daoOrderDetail = (DAOOrderDetail) factory.createDAOInstance(InstanceType.ORDERDETAIL);
+
+            System.out.println("=================================");
+            System.out.println("PRUEBAS PRODUCT LINE");
+            System.out.println("=================================");
+
+            ProductLine plTest = new ProductLine("TEST_MAIN", "Linea creada desde main");
+
+            boolean createPL = daoPL.CreateProductLine(plTest);
+            System.out.println("CreateProductLine(TEST_MAIN): " + createPL);
+
+            ProductLine plGet = daoPL.GetProductLine("TEST_MAIN");
+            System.out.println("GetProductLine(TEST_MAIN): " + plGet);
+
+            List<ProductLine> llistaPL = daoPL.GetProductLines();
+            System.out.println("GetProductLines():");
+            if (llistaPL != null) {
+                for (ProductLine pl : llistaPL) {
+                    System.out.println(pl);
+                }
+            } else {
+                System.out.println("null");
+            }
+
+            plTest.setDescripcio("Linea modificada desde main");
+            boolean updatePL = daoPL.UpdateProductLine(plTest);
+            System.out.println("UpdateProductLine(TEST_MAIN): " + updatePL);
+            System.out.println("GetProductLine(TEST_MAIN) despues update: " + daoPL.GetProductLine("TEST_MAIN"));
+
+            boolean deletePL = daoPL.DeleteProductLine(plTest);
+            System.out.println("DeleteProductLine(TEST_MAIN): " + deletePL);
+            System.out.println("GetProductLine(TEST_MAIN) despues delete: " + daoPL.GetProductLine("TEST_MAIN"));
+
+
+            System.out.println("\n=================================");
+            System.out.println("PRUEBAS PRODUCT");
+            System.out.println("=================================");
+
+            Product p = daoProduct.GetProduct("S10_1678");
+            System.out.println("GetProduct(S10_1678): " + p);
+
+            boolean stockUp = daoProduct.UpdateStock("S10_1678", 5);
+            System.out.println("UpdateStock(+5): " + stockUp);
+            System.out.println("GetProduct(S10_1678) despues +5: " + daoProduct.GetProduct("S10_1678"));
+
+            boolean stockDown = daoProduct.UpdateStock("S10_1678", -5);
+            System.out.println("UpdateStock(-5): " + stockDown);
+            System.out.println("GetProduct(S10_1678) despues -5: " + daoProduct.GetProduct("S10_1678"));
+
+
+            System.out.println("\n=================================");
+            System.out.println("PRUEBAS ORDER");
+            System.out.println("=================================");
+
+            Order o = daoOrder.GetOrder(10100);
+            System.out.println("GetOrder(10100): " + o);
+
+            boolean deliverable = daoOrder.IsDeliverable(10100);
+            System.out.println("IsDeliverable(10100): " + deliverable);
+
+            System.out.println("\n=================================");
+            System.out.println("PRUEBAS ORDER DETAIL");
+            System.out.println("=================================");
+
+            OrderDetail od = daoOrderDetail.GetOrderDetail(10100, "S10_1678");
+            System.out.println("GetOrderDetail(10100, S10_1678): " + od);
+
+            List<OrderDetail> details = daoOrderDetail.GetDetailsFromOrder(10100);
+            System.out.println("GetDetailsFromOrder(10100):");
+            if (details != null) {
+                for (OrderDetail d : details) {
+                    System.out.println(d);
+                }
+            } else {
+                System.out.println("null");
+            }
+
+            System.out.println("\n--- PRUEBA INSERT / UPDATE PRICE / DELETE SOBRE UNA LINEA NUEVA ---");
+
+            OrderDetailId idNou = new OrderDetailId(10100, "S12_1099");
+            OrderDetail odNou = new OrderDetail(idNou, 3, 90.00, 99);
+
+            boolean insertOD = daoOrderDetail.InsertOrderDetail(odNou);
+            System.out.println("InsertOrderDetail(10100, S12_1099): " + insertOD);
+
+            OrderDetail odComprovar = daoOrderDetail.GetOrderDetail(10100, "S12_1099");
+            System.out.println("GetOrderDetail(10100, S12_1099): " + odComprovar);
+
+            boolean updatePriceOK = daoOrderDetail.UpdatePriceFromOrderDetail(10100, "S12_1099", 99.00);
+            System.out.println("UpdatePriceFromOrderDetail OK (90 -> 99): " + updatePriceOK);
+            System.out.println("Detalle despues update OK: " + daoOrderDetail.GetOrderDetail(10100, "S12_1099"));
+
+            boolean updatePriceFAIL = daoOrderDetail.UpdatePriceFromOrderDetail(10100, "S12_1099", 200.00);
+            System.out.println("UpdatePriceFromOrderDetail FAIL (99 -> 200): " + updatePriceFAIL);
+            System.out.println("Detalle despues update FAIL: " + daoOrderDetail.GetOrderDetail(10100, "S12_1099"));
+
+            boolean deleteOD = daoOrderDetail.DeleteOrderDetail(10100, "S12_1099");
+            System.out.println("DeleteOrderDetail(10100, S12_1099): " + deleteOD);
+            System.out.println("GetOrderDetail(10100, S12_1099) despues delete: " + daoOrderDetail.GetOrderDetail(10100, "S12_1099"));
+
+
+            System.out.println("\n=================================");
+            System.out.println("PRUEBA CHANGE STATUS");
+            System.out.println("=================================");
+
+            System.out.println("Estado antes: " + daoOrder.GetOrder(10100));
+            boolean canviStatus = daoOrder.ChangeStatus(10100, "Shipped");
+            System.out.println("ChangeStatus(10100, Shipped): " + canviStatus);
+            System.out.println("Estado despues: " + daoOrder.GetOrder(10100));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            factory.close();
+        }
+    }
+}

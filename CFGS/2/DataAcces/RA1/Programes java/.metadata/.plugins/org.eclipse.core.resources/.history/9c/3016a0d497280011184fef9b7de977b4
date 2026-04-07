@@ -1,0 +1,51 @@
+package model;
+
+import java.io.Serializable;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+@Entity
+@Table(name = "PRODUCTLINES")
+public class ProductLine implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @Column(name = "PRODUCTLINE")
+    private String idProductLine;
+
+    @Column(name = "TEXTDESCRIPTION")
+    private String descripcio;
+
+    public ProductLine() {
+    }
+
+    public ProductLine(String idProductLine, String descripcio) {
+        super();
+        this.idProductLine = idProductLine;
+        this.descripcio = descripcio;
+    }
+
+    public String getIdProductLine() {
+        return idProductLine;
+    }
+
+    public void setIdProductLine(String idProductLine) {
+        this.idProductLine = idProductLine;
+    }
+
+    public String getDescripcio() {
+        return descripcio;
+    }
+
+    public void setDescripcio(String descripcio) {
+        this.descripcio = descripcio;
+    }
+
+    @Override
+    public String toString() {
+        return "ProductLine [idProductLine=" + idProductLine + ", descripcio=" + descripcio + "]";
+    }
+}

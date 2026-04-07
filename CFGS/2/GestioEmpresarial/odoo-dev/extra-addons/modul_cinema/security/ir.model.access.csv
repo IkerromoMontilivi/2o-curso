@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cinema_genere,cinema.genere,model_cinema_genere,base.group_user,1,1,1,1
+access_cinema_director,cinema.director,model_cinema_director,base.group_user,1,1,1,1
+access_cinema_actor,cinema.actor,model_cinema_actor,base.group_user,1,1,1,1
+access_cinema_pelicula,cinema.pelicula,model_cinema_pelicula,base.group_user,1,1,1,1

@@ -1,0 +1,24 @@
+﻿<Window x:Class="NetflixApp.Vistes.MenuPreMerge"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NetflixApp.Vistes"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="Select list of titles" Height="450" Width="800">
+    <Grid x:Name="SeleccionarPreMerge" Background="#FF272727">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="61*"/>
+            <ColumnDefinition Width="447*"/>
+            <ColumnDefinition Width="292*"/>
+        </Grid.ColumnDefinitions>
+        <Label x:Name="Labelndex" Content="Introdueix l'index" HorizontalAlignment="Left" VerticalAlignment="Top" Height="44" Width="213" Foreground="White" FontFamily="Bahnschrift SemiCondensed" FontSize="28" Margin="43,77,0,0" Grid.Column="1"/>
+        <TextBox x:Name="TxtIndex" HorizontalAlignment="Left" Margin="316,77,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="376" Height="44" VerticalContentAlignment="Center" FontFamily="Cascadia Code" FontSize="18" Grid.ColumnSpan="2" PreviewTextInput="TxtIdndex_PreviewTextInput" Grid.Column="1"/>
+        <Button x:Name="BtnAcceptar" Content="Acceptar" HorizontalAlignment="Left" Height="95" Margin="357,256,0,0" VerticalAlignment="Top" Width="252" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnAcceptar_Click" Grid.ColumnSpan="2" Grid.Column="1"/>
+        <Button x:Name="BtnCancelar" Content="Cancelar" HorizontalAlignment="Left" Height="95" Margin="57,256,0,0" VerticalAlignment="Top" Width="252" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnCancelar_Click" Grid.Column="1"/>
+        <Label x:Name="LabelLenght" Content="Introdueix la longitud" HorizontalAlignment="Left" VerticalAlignment="Top" Height="44" Width="244" Foreground="White" FontFamily="Bahnschrift SemiCondensed" FontSize="28" Margin="43,144,0,0" Grid.Column="1"/>
+        <TextBox x:Name="TxtLength" HorizontalAlignment="Left" Margin="316,144,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="376" Height="44" VerticalContentAlignment="Center" FontFamily="Cascadia Code" FontSize="18" Grid.ColumnSpan="2" PreviewTextInput="TxtILength_PreviewTextInput" Grid.Column="1"/>
+
+    </Grid>
+</Window>

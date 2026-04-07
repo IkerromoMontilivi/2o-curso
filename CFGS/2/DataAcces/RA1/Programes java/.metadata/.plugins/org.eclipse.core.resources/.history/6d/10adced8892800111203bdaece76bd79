@@ -1,0 +1,117 @@
+package implementations;
+
+import java.util.List;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import javax.persistence.TypedQuery;
+
+import interfaces.DAOProductLine;
+import model.ProductLine;
+
+public class DAOProductLineImpl implements DAOProductLine {
+
+    private EntityManager em;
+    private EntityTransaction tx;
+
+    public DAOProductLineImpl(EntityManager em, EntityTransaction tx) {
+        this.em = em;
+        this.tx = tx;
+    }
+
+    @Override
+    public boolean CreateProductLine(ProductLine productLine) {
+        try {
+            EntityTransaction tx = em.getTransaction();
+            tx.begin();
+
+            em.persist(productLine);
+
+            tx.commit();
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    @Override
+    public boolean UpdateProductLine(ProductLine plInput) {
+        boolean fet = false;
+        try {
+            ProductLine plOutput;
+            tx = em.getTransaction();
+            tx.begin();
+            plOutput = em.find(ProductLine.class, plInput.getIdProductLine());
+            if (plOutput != null) {
+                plOutput.setDescripcio(plInput.getDescripcio());
+                tx.commit();
+                fet = true;
+            } else {
+                tx.rollback();
+            }
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+        }
+        return fet;
+    }
+
+    @Override
+    public boolean DeleteProductLine(ProductLine productLine) {
+        try {
+            EntityTransaction tx = em.getTransaction();
+            tx.begin();
+
+            ProductLine pl = em.find(ProductLine.class, productLine.getIdProductLine());
+
+            if (pl != null) {
+                em.remove(pl);
+                tx.commit();
+                return true;
+            }
+
+            tx.commit();
+            return false;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    @Override
+    public ProductLine GetProductLine(String id) {
+        try {
+            TypedQuery<ProductLine> query = em.createQuery(
+            		"SELECT p FROM model.ProductLine p WHERE p.idProductLine = :id",
+                ProductLine.class
+            );
+            query.setParameter("id", id);
+
+            List<ProductLine> result = query.getResultList();
+
+            return result.isEmpty() ? null : result.get(0);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    @Override
+    public List<ProductLine> GetProductLines() {
+        try {
+            TypedQuery<ProductLine> query = em.createQuery(
+                "SELECT p FROM ProductLine p",
+                ProductLine.class
+            );
+
+            return query.getResultList();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+}

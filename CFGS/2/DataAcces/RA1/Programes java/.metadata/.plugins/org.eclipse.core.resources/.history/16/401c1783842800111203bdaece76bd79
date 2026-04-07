@@ -1,0 +1,91 @@
+package implementations;
+
+import java.util.List;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import interfaces.DAOProductLine;
+import model.ProductLine;
+
+public class DAOProductLineImpl implements DAOProductLine {
+
+    private EntityManager em;
+    private EntityTransaction tx;
+
+    public DAOProductLineImpl(EntityManager manager, EntityTransaction tx) {
+        this.em = manager;
+        this.tx = tx;
+    }
+
+    @Override
+    public boolean CreateProductLine(ProductLine pl) {
+        boolean fet = false;
+        try {
+            tx = em.getTransaction();
+            tx.begin();
+            em.persist(pl);
+            tx.commit();
+            fet = true;
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+        }
+        return fet;
+    }
+
+    @Override
+    public boolean UpdateProductLine(ProductLine plInput) {
+        boolean fet = false;
+        try {
+            ProductLine plOutput;
+            tx = em.getTransaction();
+            tx.begin();
+            plOutput = em.find(ProductLine.class, plInput.getIdProductLine());
+            if (plOutput != null) {
+                plOutput.setDescripcio(plInput.getDescripcio());
+                tx.commit();
+                fet = true;
+            } else {
+                tx.rollback();
+            }
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+        }
+        return fet;
+    }
+
+    @Override
+    public boolean DeleteProductLine(ProductLine productLine2Delete) {
+        boolean fet = false;
+        try {
+            tx = em.getTransaction();
+            tx.begin();
+            ProductLine pl = em.find(ProductLine.class, productLine2Delete.getIdProductLine());
+            if (pl != null) {
+                em.remove(pl);
+                tx.commit();
+                fet = true;
+            } else {
+                tx.rollback();
+            }
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+        }
+        return fet;
+    }
+
+    @Override
+    public ProductLine GetProductLine(String productLineId) {
+        return em.find(ProductLine.class, productLineId);
+    }
+
+    @Override
+    public List<ProductLine> GetProductLines() {
+        return em.createQuery("SELECT p FROM ProductLine p", ProductLine.class).getResultList();
+    }
+}

@@ -1,0 +1,103 @@
+package frontend;
+
+import java.util.List;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOProductLine;
+import interfaces.DAOProduct;
+import interfaces.DAOOrder;
+import interfaces.DAOOrderDetail;
+import model.ProductLine;
+import model.Product;
+import model.Order;
+import model.OrderDetail;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        DAOHBFactory factory = new DAOHBFactory("ORMMiniatures");
+
+        try {
+
+            DAOProductLine daoPL = (DAOProductLine) factory.createDAOInstance(InstanceType.PRODUCTLINE);
+            DAOProduct daoProduct = (DAOProduct) factory.createDAOInstance(InstanceType.PRODUCT);
+            DAOOrder daoOrder = (DAOOrder) factory.createDAOInstance(InstanceType.ORDER);
+            DAOOrderDetail daoOrderDetail = (DAOOrderDetail) factory.createDAOInstance(InstanceType.ORDERDETAIL);
+
+            // =========================
+            // PRODUCT LINE
+            // =========================
+            System.out.println("=== PRODUCT LINE ===");
+
+            ProductLine plTest = new ProductLine("TEST", "Linea test");
+
+            // CREATE
+            daoPL.CreateProductLine(plTest);
+            System.out.println("✔ Create");
+
+            // GET
+            System.out.println("Get existente: " + daoPL.GetProductLine("Classic Cars"));
+            System.out.println("Get inexistente: " + daoPL.GetProductLine("NO_EXISTE"));
+
+            // LIST
+            List<ProductLine> listaPL = daoPL.GetProductLines();
+            if (listaPL != null) {
+                listaPL.forEach(System.out::println);
+            }
+
+            // DELETE
+            System.out.println("Delete TEST: " + daoPL.DeleteProductLine(plTest));
+
+
+            // =========================
+            // PRODUCT
+            // =========================
+            System.out.println("\n=== PRODUCT ===");
+
+            try {
+
+                // GET (si tienes método tipo getProduct)
+                try {
+                    Product p = daoProduct.GetProduct("S10_1678"); // ID típico
+                    System.out.println("Get producto: " + p);
+                } catch (Exception e) {
+                    System.out.println("No hay método getProduct");
+                }
+
+            } catch (Exception e) {
+                System.out.println("DAOProduct incompleto");
+            }
+
+
+            // =========================
+            // ORDER
+            // =========================
+            System.out.println("\n=== ORDER ===");
+
+            try {
+
+
+                try {
+                    Order o = daoOrder.GetOrder(10100);
+                    System.out.println("Get order: " + o);
+                } catch (Exception e) {
+                    System.out.println("No hay método getOrder");
+                }
+
+            } catch (Exception e) {
+                System.out.println("DAOOrder incompleto");
+            }
+
+
+
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            factory.close();
+        }
+    }
+}

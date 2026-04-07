@@ -1,0 +1,161 @@
+package implementations;
+
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+import javax.persistence.Query;
+import javax.persistence.TypedQuery;
+
+import interfaces.DAOOrderDetail;
+import model.Order;
+import model.OrderDetail;
+import model.OrderDetailId;
+
+public class DAOOrderDetailImpl implements DAOOrderDetail {
+	EntityManager em;
+	EntityTransaction tx;
+	
+	public DAOOrderDetailImpl(EntityManager manager, EntityTransaction tx) {
+		this.em = manager;
+		this.tx = tx;
+	}
+
+    @Override
+    public int actualizarSalario(String jobId, double nuevoSalario) {
+    	tx = em.getTransaction();
+    	tx.begin();
+
+    	Query query = em.createQuery("UPDATE Employee e SET e.salary = :newSalary WHERE e.jobId = :jobId");
+    	query.setParameter("newSalary", nuevoSalario);
+    	query.setParameter("jobId", jobId);
+
+    	int filesActualitzades = query.executeUpdate();
+    	tx.commit();
+
+    	return filesActualitzades;
+    }
+
+    public boolean IsDeliverable(int orderNumber) {
+    	Order order = em.find(Order.class, orderNumber);
+    	return order != null && "In Process".equals(order.getStatus());
+    }
+    
+    @Override
+    public OrderDetail GetOrderDetail(int orderNumber, String productCode) throws SQLException {
+        return em.find(OrderDetail.class, new OrderDetailId(orderNumber, productCode));
+    }
+
+    @Override
+    public List<OrderDetail> GetDetailsFromOrder(int orderNumber) throws SQLException {
+    	Order order = em.find(Order.class, orderNumber);
+    	if (order == null) {
+    		return null;
+    	}
+
+    	TypedQuery<OrderDetail> query = em.createQuery(
+                "SELECT od FROM OrderDetail od WHERE od.id.orderId = :id",
+                OrderDetail.class);
+        query.setParameter("id", orderNumber);
+
+        return query.getResultList();
+    }
+
+    @Override
+    public boolean InsertOrderDetail(OrderDetail od) {
+    	if (od == null || od.getId() == null) {
+    		return false;
+    	}
+
+        try {
+			if (GetOrderDetail(od.getId().getOrderId(), od.getId().getProductId()) != null) {
+			    return false;
+			}
+		} catch (SQLException e) {
+
+			e.printStackTrace();
+		}
+
+        if (!IsDeliverable(od.getId().getOrderId())) {
+            return false;
+        }
+
+        try {
+	        tx = em.getTransaction();
+	        tx.begin();
+
+	        em.persist(od);
+
+	        tx.commit();
+	        return true;
+        } catch (Exception e) {
+        	if (tx != null && tx.isActive()) {
+        		tx.rollback();
+        	}
+        	return false;
+        }
+    }
+
+    @Override
+    public boolean DeleteOrderDetail(int orderNumber, String productCode) throws SQLException {
+        OrderDetail od = GetOrderDetail(orderNumber, productCode);
+        if (od == null) {
+        	return false;
+        }
+
+        if (!IsDeliverable(orderNumber)) {
+            return false;
+        }
+
+        try {
+	        tx = em.getTransaction();
+	        tx.begin();
+
+	        em.remove(od);
+
+	        tx.commit();
+	        return true;
+        } catch (Exception e) {
+        	if (tx != null && tx.isActive()) {
+        		tx.rollback();
+        	}
+        	return false;
+        }
+    }
+
+    @Override
+    public boolean UpdatePriceFromOrderDetail(int orderNumber, String productCode, double newPrice) throws SQLException {
+        OrderDetail od = GetOrderDetail(orderNumber, productCode);
+        if (od == null) {
+        	return false;
+        }
+
+        if (!IsDeliverable(orderNumber)) {
+        	return false;
+        }
+
+        double oldPrice = od.getPrice();
+        double preuMaxim = oldPrice * 1.2;
+        double preuMinim = oldPrice * 0.8;
+
+        if (newPrice > preuMaxim || newPrice < preuMinim) {
+            return false;
+        }
+
+        try {
+	        tx = em.getTransaction();
+	        tx.begin();
+
+	        od.setPrice(newPrice);
+
+	        tx.commit();
+	        return true;
+        } catch (Exception e) {
+        	if (tx != null && tx.isActive()) {
+        		tx.rollback();
+        	}
+        	return false;
+        }
+    }
+}

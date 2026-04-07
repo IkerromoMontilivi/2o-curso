@@ -1,0 +1,59 @@
+package frontend;
+
+import java.util.List;
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOProductLine;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) {
+        
+        try (DAOHBFactory factoria = new DAOHBFactory("ORMMiniatures")) {
+            
+            DAOProductLine daoPl = (DAOProductLine) factoria.createDAOInstance(InstanceType.PRODUCTLINE);
+
+            // a) CREATE: Insertar una nueva línea de producto
+            ProductLine nuevaLinea = new ProductLine("DRONES", "Vehículos aéreos no tripulados");
+            if (daoPl.CreateProductLine(nuevaLinea)) {
+                System.out.println("Insertado: " + nuevaLinea);
+            }
+
+            // b) GET: Obtener la línea que acabamos de crear por su ID
+            ProductLine plBuscada = daoPl.GetProductLine("DRONES");
+            System.out.println("Recuperado de la BBDD: " + plBuscada);
+
+            // c) UPDATE: Modificar la descripción
+            if (plBuscada != null) {
+                plBuscada.setDescripcio("Drones profesionales de carreras");
+                if (daoPl.UpdateProductLine(plBuscada)) {
+                    System.out.println("Actualizado: " + plBuscada);
+                }
+            }
+
+            // Pruebas de error del PDF (página 9): Intentar actualizar uno que no existe
+            ProductLine plInexistente = new ProductLine("KKKK", "No existo");
+            if (daoPl.UpdateProductLine(plInexistente)) {
+                System.out.println("Esto no debería salir");
+            } else {
+                System.out.println("Error esperado: No se puede actualizar KKKK porque no existe");
+            }
+
+            // d) LIST: Mostrar todas las líneas de la tabla
+            System.out.println("--- LISTADO COMPLETO ---");
+            List<ProductLine> lista = daoPl.GetProductLines();
+            for (ProductLine p : lista) {
+                System.out.println(p);
+            }
+
+            // e) DELETE: Borrar la línea creada para dejar la base de datos limpia
+            if (daoPl.DeleteProductLine(nuevaLinea)) {
+                System.out.println("Borrado correctamente: DRONES");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

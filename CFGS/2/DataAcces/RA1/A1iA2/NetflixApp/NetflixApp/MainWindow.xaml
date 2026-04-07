@@ -1,0 +1,25 @@
+﻿<Window x:Class="NetflixApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NetflixApp"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="NetflixApp" Height="450" Width="800">
+
+    <Grid x:Name="MainMenu" Background="#FF272727">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="25*"/>
+        </Grid.RowDefinitions>
+        <Button x:Name="BtnGenere" Content="Buscar per Genere" HorizontalAlignment="Left" Height="95" Margin="126,10,0,0" Grid.Row="1" VerticalAlignment="Top" Width="251" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnGenere_Click"/>
+        <Button x:Name="BtnId" Content="Buscar per Id" HorizontalAlignment="Left" Height="95" Margin="126,110,0,0" Grid.Row="1" VerticalAlignment="Top" Width="251" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnId_Click"/>
+        <Button x:Name="BtnIndex" Content="Buscar per Index" HorizontalAlignment="Left" Height="95" Margin="422,10,0,0" Grid.Row="1" VerticalAlignment="Top" Width="251" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnIndex_Click"/>
+        <Button x:Name="BtnLlista" Content="Generar llista&#xD;&#xA;   per Index" HorizontalAlignment="Left" Height="95" Margin="422,110,0,0" Grid.Row="1" VerticalAlignment="Top" Width="251" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" Click="BtnLlista_Click" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <Label x:Name="TxtMenu" Content="Escull una opció&#xD;&#xA;" HorizontalAlignment="Center" VerticalAlignment="Center" Height="46" Width="246" Foreground="White" FontFamily="Bahnschrift SemiCondensed" FontSize="36"/>
+        <Button x:Name="BtnPreMerge" Content="Ordenar IMDB score" HorizontalAlignment="Left" Height="95" Margin="126,210,0,0" Grid.Row="1" VerticalAlignment="Top" Width="251" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="BtnPreMerge_Click"/>
+        <Button x:Name="btnMerge" Content="Fusionar fitxers&#xD;&#xA;      IMDB" HorizontalAlignment="Left" Height="95" Margin="422,210,0,0" Grid.Row="1" VerticalAlignment="Top" Width="251" BorderBrush="Black" Foreground="Black" Background="#FFDADADA" FontFamily="Cascadia Code" FontWeight="Bold" FontSize="20" BorderThickness="6,6,6,6" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="btnMerge_Click"/>
+
+    </Grid>
+</Window>

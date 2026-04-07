@@ -1,0 +1,18 @@
+1.Botones
+responsive
+centrado
+
+2.Calculadora
+q quede como en la foto
+no hace falta q funcione 
+tiene q tener titulo
+.background(Color(red = 0xFF, green = 0xFF, blue = 0xFF, alpha 0xFF))
+
+3. PArtir por la MITAD IMPORTANTE MITAD
+1 imagen
+1 Texto
+se tiene q poder hacer scroll en el texto
+
+4. Mierdon de su puta madre Polla Formulario
+Son un text aunq no lo parezca
+el mensaje se tiene q comer el espacio disponible 

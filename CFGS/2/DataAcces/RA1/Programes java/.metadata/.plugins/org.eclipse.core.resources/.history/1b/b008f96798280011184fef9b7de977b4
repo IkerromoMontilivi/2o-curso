@@ -1,0 +1,116 @@
+package frontend;
+
+import java.util.List;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOProduct;
+import model.Product;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        DAOHBFactory factory = new DAOHBFactory("ORMMiniatures");
+
+        try {
+
+            DAOProduct daoProduct = (DAOProduct) factory.createDAOInstance(InstanceType.PRODUCT);
+
+            System.out.println("=================================");
+            System.out.println("A) CREAR PRODUCTO EN LINEA EXISTENTE");
+            System.out.println("=================================");
+
+            Product p = new Product(
+                    "SHIPTEST01",
+                    "Vaixell inventat",
+                    12,
+                    "1:18",
+                    "Miniatures Inc.",
+                    "Vaixell de prova",
+                    20.0,
+                    35.0
+            );
+
+            boolean creat = daoProduct.CreaProducte("Ships", p);
+            System.out.println("Afegint producte a Ships: " + creat);
+
+
+            System.out.println("\n=================================");
+            System.out.println("B) CREAR PRODUCTLINE + PRODUCTOS");
+            System.out.println("=================================");
+
+            boolean creatLinia = daoProduct.CreaLiniaProductes("PATINETS");
+            System.out.println("Creant productLine amb productes: " + creatLinia);
+
+
+            System.out.println("\n=================================");
+            System.out.println("C) ELIMINAR PRODUCTO");
+            System.out.println("=================================");
+
+            Product pEliminar = daoProduct.GetProduct("PATINETS10");
+
+            if (pEliminar != null) {
+                boolean eliminat = daoProduct.EliminaProducte(pEliminar);
+                System.out.println("Eliminant producte PATINETS10: " + eliminat);
+            } else {
+                System.out.println("No s'ha trobat el producte PATINETS10");
+            }
+
+
+            System.out.println("\n=================================");
+            System.out.println("D) LISTA LAZY");
+            System.out.println("=================================");
+
+            ProductLine plShips = daoProduct.GetProductLine("Ships");
+
+            if (plShips != null) {
+                System.out.println("Productes de Ships:");
+                plShips.getProducts().forEach(System.out::println);
+            }
+
+
+            System.out.println("\n=================================");
+            System.out.println("E) LISTA JOIN FETCH");
+            System.out.println("=================================");
+
+            List<Product> llistaJoin = daoProduct.GetProductsFromProductLineJoinFetch("PATINETS");
+
+            if (llistaJoin != null) {
+                llistaJoin.forEach(System.out::println);
+            } else {
+                System.out.println("La productLine no existeix");
+            }
+
+
+            System.out.println("\n=================================");
+            System.out.println("F) BUSCAR PRODUCTO");
+            System.out.println("=================================");
+
+            System.out.println(daoProduct.GetProduct("PATINETS18"));
+
+
+            System.out.println("\n=================================");
+            System.out.println("G) OBTENER PRODUCTLINE DESDE PRODUCTO");
+            System.out.println("=================================");
+
+            ProductLine pl = daoProduct.GetProductLineFromProductCode("PATINETS4");
+            System.out.println(pl);
+
+
+            System.out.println("\n=================================");
+            System.out.println("H) CONTAR PRODUCTOS");
+            System.out.println("=================================");
+
+            int total = daoProduct.GetNumberOfProductsFromProductLine("Ships");
+            System.out.println("Número de productes de Ships: " + total);
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            factory.close();
+        }
+    }
+}

@@ -1,0 +1,22 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class HelloWorldJDBC {
+	public static void main(String[] args) throws SQLException {
+		String connectionUrl = "jdbc:mysql://localhost:3306/hospital?serverTimezone=UTC";
+		Connection con =  DriverManager  .getConnection(connectionUrl,  "root", ""); 
+		if (con!=null) System.out.println("CONNECTED TO HOSPITAL"); 
+		
+		Statement  st  =  con  .  createStatement  (); 
+		//for DDL and DML (except SELECT) 
+		String sSql="INSERT/DELETE/UPDATE/CREATE TABLE/DROP TABLE…..";
+		int n =  st  .  executeUpdate  (sSql); 
+		//n contains the number of rows affected except in DML sentences that returns 0 
+		//for SELECT queries a ResultSet instance is returned. 
+		sSql = "SELECT * FROM dept"; 
+		ResultSet  rS=  st.executeQuery  (sSql);  // returns a  ResultSet that is a JDBC cursor. 
+	}
+}

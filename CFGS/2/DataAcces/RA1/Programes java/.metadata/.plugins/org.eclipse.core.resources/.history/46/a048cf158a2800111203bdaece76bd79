@@ -1,0 +1,107 @@
+package frontend;
+
+import java.util.List;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.*;
+import model.*;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        DAOHBFactory factory = new DAOHBFactory("ORMMiniatures");
+
+        try {
+
+            DAOProductLine daoPL = (DAOProductLine) factory.createDAOInstance(InstanceType.PRODUCTLINE);
+            DAOProduct daoProduct = (DAOProduct) factory.createDAOInstance(InstanceType.PRODUCT);
+            DAOOrder daoOrder = (DAOOrder) factory.createDAOInstance(InstanceType.ORDER);
+            DAOOrderDetail daoOrderDetail = (DAOOrderDetail) factory.createDAOInstance(InstanceType.ORDERDETAIL);
+
+            // =========================
+            // PRODUCT LINE (CRUD)
+            // =========================
+            System.out.println("=== PRODUCT LINE ===");
+
+            ProductLine pl = new ProductLine("TEST", "Linea test");
+
+            // INSERT
+            daoPL.CreateProductLine(pl);
+            System.out.println("✔ INSERT");
+
+            // GET
+            System.out.println("GET: " + daoPL.GetProductLine("TEST"));
+
+            // LIST
+            List<ProductLine> listaPL = daoPL.GetProductLines();
+            listaPL.forEach(System.out::println);
+
+            // UPDATE (si tienes método)
+            try {
+                pl.setDescripcio("Linea modificada");
+                daoPL.UpdateProductLine(pl);
+                System.out.println("✔ UPDATE");
+
+                System.out.println("GET UPDATE: " + daoPL.GetProductLine("TEST"));
+            } catch (Exception e) {
+                System.out.println("No hay UPDATE en ProductLine");
+            }
+
+            // DELETE
+            System.out.println("DELETE: " + daoPL.DeleteProductLine(pl));
+
+
+            // =========================
+            // PRODUCT (CRUD)
+            // =========================
+            System.out.println("\n=== PRODUCT ===");
+
+            try {
+                // GET
+                Product p = daoProduct.GetProduct("S10_1678");
+                System.out.println("GET: " + p);
+
+
+
+
+            // =========================
+            // ORDER (CRUD)
+            // =========================
+            System.out.println("\n=== ORDER ===");
+
+            try {
+                // GET
+                Order o = daoOrder.GetOrder(10100);
+                System.out.println("GET: " + o);
+
+
+            // =========================
+            // ORDER DETAIL (CRUD)
+            // =========================
+            System.out.println("\n=== ORDER DETAIL ===");
+
+            try {
+
+                // GET (si existe)
+                try {
+                    OrderDetail od = daoOrderDetail.GetOrderDetail(10100, "S10_1678");
+                    System.out.println("GET: " + od);
+                } catch (Exception e) {
+                    System.out.println("No hay GET en OrderDetail");
+                }
+
+
+            } catch (Exception e) {
+                System.out.println("DAOOrderDetail incompleto");
+            }
+
+        } finally {
+            factory.close();
+        } 
+
+        }
+            finally {}
+    } finally {}
+}}

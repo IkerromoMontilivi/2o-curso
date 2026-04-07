@@ -1,0 +1,12 @@
+package interfaces;
+
+import model.Oficina;
+
+public interface DAOOficina {
+
+    void addOficina(Oficina oficina);
+
+    Oficina getOficina(String codigoOficina);
+
+    void updateTelefonoOficina(String codigoOficina, String nuevoTelefono);
+}

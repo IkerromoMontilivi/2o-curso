@@ -1,0 +1,56 @@
+package frontend;
+
+import java.util.List;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.EntityTransaction;
+import javax.persistence.Persistence;
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOProductLine;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+    	DAOHBFactory factoria = new DAOHBFactory("ORMMiniatures");
+    	
+    	DAOProductLine daoPl = (DAOProductLine) factoria.createDAOInstance(InstanceType.PRODUCTLINE);
+
+        ProductLine plPerEsborrar = new ProductLine("TEMP", "Línia temporal");
+        daoPl.CreateProductLine(plPerEsborrar); 
+        
+        if (daoPl.DeleteProductLine(plPerEsborrar)) {
+            System.out.println("a) Eliminat amb èxit: " + plPerEsborrar.getIdProductLine());
+        }
+
+        ProductLine plInexistent = new ProductLine("NO_EXISTEIX", "");
+        if (daoPl.DeleteProductLine(plInexistent)) {
+            System.out.println("b) S'ha eliminat (no hauria de sortir)");
+        } else {
+            System.out.println("b) No s'ha pogut eliminar (ID no trobat), tal com s'esperava.");
+        }
+
+        ProductLine trobada = daoPl.GetProductLine("Classic Cars");
+        if (trobada != null) {
+            System.out.println("c) Trobat: " + trobada);
+        } else {
+            System.out.println("c) No s'ha trobat 'Classic Cars' (revisa si existeix a la teva BBDD)");
+        }
+
+        ProductLine noTrobada = daoPl.GetProductLine("NO_EXISTEIX");
+        if (noTrobada == null) {
+            System.out.println("d) Resultat correcte: No s'ha trobat la línia amb ID 'NO_EXISTEIX'");
+        }
+
+        System.out.println("e) Llistat de totes les línies de producte:");
+        List<ProductLine> totes = daoPl.GetProductLines();
+        for (ProductLine pl : totes) {
+            System.out.println("- " + pl);
+        }
+        
+
+		factoria.close();
+    }
+}

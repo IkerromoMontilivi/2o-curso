@@ -1,0 +1,104 @@
+package frontend;
+
+import java.util.List;
+
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOOrder;
+import interfaces.DAOOrderDetail;
+import interfaces.DAOProduct;
+import interfaces.DAOProductLine;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) throws Exception {
+
+        DAOHBFactory factory = new DAOHBFactory("ORMMiniatures");
+
+        try {
+
+            DAOProductLine daoPL = (DAOProductLine) factory.createDAOInstance(InstanceType.PRODUCTLINE);
+            DAOProduct daoProduct = (DAOProduct) factory.createDAOInstance(InstanceType.PRODUCT);
+            DAOOrder daoOrder = (DAOOrder) factory.createDAOInstance(InstanceType.ORDER);
+            DAOOrderDetail daoOrderDetail = (DAOOrderDetail) factory.createDAOInstance(InstanceType.ORDERDETAIL);
+
+            System.out.println("=== PRODUCT LINE ===");
+
+            // CREATE
+            ProductLine nueva = new ProductLine("TEST", "Linea test");
+            daoPL.CreateProductLine(nueva);
+            System.out.println("✔ Creada");
+
+            // GET ONE
+            ProductLine pl = daoPL.GetProductLine("Classic Cars");
+            System.out.println("Get existente: " + pl);
+
+            // GET ONE (no existe)
+            ProductLine pl2 = daoPL.GetProductLine("NO_EXISTE");
+            System.out.println("Get inexistente: " + pl2);
+
+            // GET ALL
+            List<ProductLine> lista = daoPL.GetProductLines();
+            System.out.println("Listado:");
+            if (lista != null) {
+                for (ProductLine p : lista) {
+                    System.out.println(p);
+                }
+            }
+
+            // DELETE
+            boolean borrado = daoPL.DeleteProductLine(nueva);
+            System.out.println("Borrado TEST: " + borrado);
+
+            // DELETE inexistente
+            ProductLine fake = new ProductLine("FAKE", "");
+            boolean borradoFake = daoPL.DeleteProductLine(fake);
+            System.out.println("Borrado FAKE: " + borradoFake);
+
+
+            System.out.println("\n=== PRODUCT ===");
+
+            try {
+                List<?> productos = daoProduct.getClass()
+                        .getMethod("getAllProducts")
+                        .invoke(daoProduct) instanceof List
+                        ? (List<?>) daoProduct.getClass()
+                        .getMethod("getAllProducts")
+                        .invoke(daoProduct)
+                        : null;
+
+                if (productos != null) {
+                    System.out.println("Total productos: " + productos.size());
+                }
+            } catch (Exception e) {
+                System.out.println("DAOProduct no tiene método o falla");
+            }
+
+
+            System.out.println("\n=== ORDER ===");
+
+            try {
+                List<?> pedidos = daoOrder.getClass()
+                        .getMethod("getOrders")
+                        .invoke(daoOrder) instanceof List
+                        ? (List<?>) daoOrder.getClass()
+                        .getMethod("getOrders")
+                        .invoke(daoOrder)
+                        : null;
+
+                if (pedidos != null) {
+                    System.out.println("Total pedidos: " + pedidos.size());
+                }
+            } catch (Exception e) {
+                System.out.println("DAOOrder no tiene método o falla");
+            }
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            factory.close();
+        }
+    }
+}

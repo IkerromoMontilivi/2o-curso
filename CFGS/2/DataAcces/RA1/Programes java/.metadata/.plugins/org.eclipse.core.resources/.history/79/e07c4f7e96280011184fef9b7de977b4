@@ -1,0 +1,59 @@
+package implementations;
+
+import java.sql.SQLException;
+
+import javax.persistence.EntityManager;
+import javax.persistence.EntityTransaction;
+
+import interfaces.DAOProduct;
+import model.Product;
+
+public class DAOProductImpl implements DAOProduct {
+	EntityManager em;
+	EntityTransaction tx;
+	
+	public DAOProductImpl(EntityManager em, EntityTransaction tx) {
+		this.em = em;
+		this.tx = tx;
+	}
+	
+    @Override
+    public Product GetProduct(String codiArticle) throws SQLException {
+        Product p = null;
+
+        try {
+            p = em.createNamedQuery("Product.getProduct", Product.class)
+                    .setParameter("code", codiArticle)
+                    .getSingleResult();
+        } catch (Exception e) {
+            p = null;
+        }
+
+        return p;
+    }
+
+    @Override
+    public boolean UpdateStock(String codiArticle, int increment) throws SQLException {
+        boolean fet = false;
+
+        try {
+            tx = em.getTransaction();
+            tx.begin();
+
+            int updated = em.createNamedQuery("Product.updateStock")
+                    .setParameter("code", codiArticle)
+                    .setParameter("inc", increment)
+                    .executeUpdate();
+
+            tx.commit();
+            fet = updated > 0;
+
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+        }
+
+        return fet;
+    }
+}

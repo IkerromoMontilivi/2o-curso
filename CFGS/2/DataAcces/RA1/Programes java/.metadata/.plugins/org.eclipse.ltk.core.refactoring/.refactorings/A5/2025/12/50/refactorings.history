@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename local variable &apos;quantityChange&apos; in &apos;IMPLEMENTATIONS.DAOComandaImpl.UpdateOrderDetails(...)&apos; to &apos;quantityOrdered&apos;&#x0D;&#x0A;- Original project: &apos;A5&apos;&#x0D;&#x0A;- Original element: &apos;IMPLEMENTATIONS.DAOComandaImpl.UpdateOrderDetails(int, List&lt;OrderDetail&gt;, double).quantityChange&apos;&#x0D;&#x0A;- Renamed element: &apos;quantityChange&apos;&#x0D;&#x0A;- Update references to refactored element" description="Rename local variable &apos;quantityChange&apos;" id="org.eclipse.jdt.ui.rename.local.variable" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;IMPLEMENTATIONS{DAOComandaImpl.java[DAOComandaImpl~UpdateOrderDetails~I~QList\&lt;QOrderDetail;&gt;;~D@quantityChange!3821!3841!3828!3841!D!0!true" name="quantityOrdered" references="true" stamp="1765402289457" version="1.0"/>
+</session>

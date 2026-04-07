@@ -1,0 +1,14 @@
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\bin\Debug\net8.0\ProyectoAParte.exe
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\bin\Debug\net8.0\ProyectoAParte.deps.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\bin\Debug\net8.0\ProyectoAParte.runtimeconfig.json
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\bin\Debug\net8.0\ProyectoAParte.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\bin\Debug\net8.0\ProyectoAParte.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ProyectoAParte.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ProyectoAParte.AssemblyInfoInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ProyectoAParte.AssemblyInfo.cs
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ProyectoAParte.csproj.CoreCompileInputs.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ProyectoAParte.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\refint\ProyectoAParte.dll
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ProyectoAParte.pdb
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ProyectoAParte.genruntimeconfig.cache
+C:\Users\Iker\Desktop\CFGS\2\DataAcces\RA1\ProyectoAParte\ProyectoAParte\obj\Debug\net8.0\ref\ProyectoAParte.dll

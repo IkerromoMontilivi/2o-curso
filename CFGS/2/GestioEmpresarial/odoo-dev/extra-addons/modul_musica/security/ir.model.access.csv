@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_musica_artista,musica.artista,model_musica_artista,,1,1,1,1
+access_musica_canco,musica.canco,model_musica_canco,,1,1,1,1

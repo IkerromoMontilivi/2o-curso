@@ -1,0 +1,63 @@
+package frontend;
+
+import java.util.List;
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOProductLine;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        try (DAOHBFactory factoria = new DAOHBFactory("PU_CLASSICMODELS")) {
+
+            DAOProductLine daoPl = (DAOProductLine) factoria.createDAOInstance(InstanceType.PRODUCTLINE);
+
+            // a) 
+            
+            ProductLine plPerEsborrar = new ProductLine("TEMP", "Línia temporal");
+            daoPl.CreateProductLine(plPerEsborrar); 
+            
+            if (daoPl.DeleteProductLine(plPerEsborrar)) {
+                System.out.println("a) Eliminat amb èxit: " + plPerEsborrar.getIdProductLine());
+            }
+
+            // b)
+            
+            ProductLine plInexistent = new ProductLine("NO_EXISTEIX", "");
+            if (daoPl.DeleteProductLine(plInexistent)) {
+                System.out.println("b) S'ha eliminat (no hauria de sortir)");
+            } else {
+                System.out.println("b) No s'ha pogut eliminar (ID no trobat), tal com s'esperava.");
+            }
+
+            // c) 
+            
+            ProductLine trobada = daoPl.GetProductLine("Classic Cars");
+            if (trobada != null) {
+                System.out.println("c) Trobat: " + trobada);
+            } else {
+                System.out.println("c) No s'ha trobat 'Classic Cars' (revisa si existeix a la teva BBDD)");
+            }
+
+            // d)
+            
+            ProductLine noTrobada = daoPl.GetProductLine("NO_EXISTEIX");
+            if (noTrobada == null) {
+                System.out.println("d) Resultat correcte: No s'ha trobat la línia amb ID 'ID_FALSA'");
+            }
+
+            // e)
+            
+            System.out.println("e) Llistat de totes les línies de producte:");
+            List<ProductLine> totes = daoPl.GetProductLines();
+            for (ProductLine pl : totes) {
+                System.out.println("- " + pl);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

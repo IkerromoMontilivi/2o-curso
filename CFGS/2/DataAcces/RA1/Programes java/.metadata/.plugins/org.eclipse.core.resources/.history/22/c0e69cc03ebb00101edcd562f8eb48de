@@ -1,0 +1,11 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class HelloWorldJDBC {
+	public static void main(String[] args) throws SQLException {
+		String connectionUrl = "jdbc:mysql://localhost:3306/hospital?serverTimezone=UTC";
+		Connection conn =  DriverManager  .getConnection(connectionUrl,  "root", ""); 
+		if (conn!=null) System.out.println("CONNECTED TO HOSPITAL"); 
+	}
+}

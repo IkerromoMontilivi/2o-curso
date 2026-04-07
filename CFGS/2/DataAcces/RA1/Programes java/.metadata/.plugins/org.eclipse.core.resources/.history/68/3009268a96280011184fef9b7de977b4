@@ -1,0 +1,70 @@
+package model;
+
+import javax.persistence.*;
+
+
+@Entity
+@Table(name = "PRODUCTS")
+
+@NamedQueries({
+    @NamedQuery(
+        name = "Product.getProduct",
+        query = "SELECT p FROM Product p WHERE p.productCode = :code"
+    ),
+    @NamedQuery(
+        name = "Product.updateStock",
+        query = "UPDATE Product p SET p.quantityInStock = p.quantityInStock + :inc WHERE p.productCode = :code"
+    )
+})
+
+public class Product {
+
+    @Id
+    @Column(name = "productCode")
+    private String productCode;
+
+    @Column(name = "productName")
+    private String productName;
+
+    @Column(name = "quantityInStock")
+    private int quantityInStock;
+
+    public Product() {}
+
+    public Product(String productCode, String productName, int quantityInStock) {
+        this.productCode = productCode;
+        this.productName = productName;
+        this.quantityInStock = quantityInStock;
+    }
+
+    public String getProductCode() {
+        return productCode;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public int getQuantityInStock() {
+        return quantityInStock;
+    }
+
+    public void setProductCode(String productCode) {
+		this.productCode = productCode;
+	}
+
+	public void setProductName(String productName) {
+		this.productName = productName;
+	}
+
+	public void setQuantityInStock(int quantityInStock) {
+        this.quantityInStock = quantityInStock;
+    }
+
+	@Override
+	public String toString() {
+		return "Product [productCode=" + productCode + ", productName=" + productName + ", quantityInStock="
+				+ quantityInStock + "]";
+	}
+
+}

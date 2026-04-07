@@ -1,0 +1,81 @@
+package frontend;
+
+import java.util.List;
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.EntityTransaction;
+import javax.persistence.Persistence;
+import dao.DAOHBFactory;
+import dao.DAOHBFactory.InstanceType;
+import interfaces.DAOProductLine;
+import model.ProductLine;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+    	DAOHBFactory factoria = new DAOHBFactory("ORMMiniatures");
+		DAOProductLine daoPl;
+		daoPl = (DAOProductLine) factoria.createDAOInstance(InstanceType.PRODUCTLINE);
+		
+		// CREACIÓN DE PRODUCT LINE
+		ProductLine p1 = new ProductLine();
+		p1.setIdProductLine("AVIONETES5000");
+		p1.setDescripcio("AVIONETAS DE LA 2a GUERRA MUNDIAL");
+		daoPl.CreateProductLine(p1);
+		
+		// PRODUCT LINE EXISTENTE - UPDATE CORRECTO
+        System.out.println("\n===== PRODUCT LINE EXISTENTE - UPDATE CORRECTO =====");
+		ProductLine p2 = new ProductLine();
+		p2.setIdProductLine(p1.getIdProductLine());
+		p2.setDescripcio("AVIONETAS FAKE DE LA 2a GUERRA MUNDIAL");
+		if(daoPl.UpdateProductLine(p2))
+			System.out.println(p2 + " ACTUALIZADA CON ÉXITO.");
+		else
+			System.out.println(p1 + " NO SE HA PODIDO ACTUALIZAR.");
+		
+		// PRODUCT LINE INEXISTENTE - UPDATE FALLIDO
+        System.out.println("\n===== PRODUCT LINE INEXISTENTE - UPDATE FALLIDO =====");
+		p2.setIdProductLine("KKKKKK");
+		if(daoPl.UpdateProductLine(p2))
+			System.out.println(p2 + " ACTUALIZADA CON ÉXITO.");
+		else
+			System.out.println(p2 + " NO SE HA PODIDO ACTUALIZAR.");
+		
+		// GET PRODUCT LINE
+        System.out.println("\n===== GET PRODUCT LINE =====");
+        ProductLine plToFind = daoPl.GetProductLine("AVIONETES5000");
+        if (plToFind != null)
+            System.out.println("Se ha encontrado: " + plToFind.getIdProductLine() + " - " + plToFind.getTextDescription());
+        else
+            System.out.println("No se ha encontrado el registro.");
+
+        // GET ALL PRODUCT LINES
+        System.out.println("\n===== GET ALL PRODUCT LINES =====");
+        List<ProductLine> plList = daoPl.GetProductLines();
+        if (plList != null && !plList.isEmpty()) {
+            System.out.println("Lista de product lines: \n");
+            for (ProductLine pl : plList) {
+                System.out.println("ID: " + pl.getIdProductLine() + " | Desc: " + pl.getDescripcio());
+            }
+        } 
+        else
+            System.out.println("No se han encontrado registros.");
+
+        // DELETE PRODUCT LINE
+        System.out.println("\n===== DELETE PRODUCT LINE =====");
+        if (daoPl.DeleteProductLine(p1))
+            System.out.println(p1.getIdProductLine() + " se ha eliminado correctamente.");
+        else
+            System.out.println("No se ha podido eliminar el registro.");
+        
+        // CONFIRMACIÓN DE ELIMINACIÓN
+        System.out.println("\n===== CONFIRMACIÓN DE ELIMINACIÓN (Get ProductLine) =====");
+        if (daoPl.GetProductLine("AVIONETES5000") == null)
+            System.out.println("Confirmado: El registro ya no existe en la base de datos.");
+		
+        
+        // CERRAR FACTORY
+		factoria.close();
+    }
+}
